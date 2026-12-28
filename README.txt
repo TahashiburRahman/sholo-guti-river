@@ -7,7 +7,7 @@ Firefox.
 
 Project files:
 js/rules.js    board and move rules
-js/ai.js       built-in AI and your AI runner
+js/ai.js       built-in AI
 js/art.js      lily pad and flower textures
 js/water.js    river shader
 js/sound.js    sounds

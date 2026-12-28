@@ -11,7 +11,7 @@ package manager.
 - `index.html`: UI structure and script loading order.
 - `css/style.css`: layout, colors, and responsive styling.
 - `js/rules.js`: board graph and legal move/capture rules.
-- `js/ai.js`: built-in AI and custom-AI worker runner.
+- `js/ai.js`: built-in AI.
 - `js/art.js`, `js/water.js`, `js/sound.js`: visuals and audio.
 - `js/game.js`: rendering, interaction, turns, and game state.
 

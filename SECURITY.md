@@ -11,13 +11,8 @@ secrets in a public issue.
 
 This is a static browser game. It does not have a server, account system, or
 game-data service. The Content Security Policy in `index.html` restricts the
-page to its own scripts, data images, and the blob worker used for custom AI;
-it also blocks network connections from the page and worker.
-
-Custom AI code is user-provided JavaScript and runs in a dedicated Web Worker
-with a two-second timeout. The timeout is a responsiveness limit, not a
-complete security boundary against malicious or resource-intensive code. Only
-run custom AI code you trust.
+page to its own scripts and data images, disallows workers, and blocks network
+connections from the page.
 
 ## Local checks
 

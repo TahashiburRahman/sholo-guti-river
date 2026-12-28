@@ -88,14 +88,13 @@ async function tap(i){if(over||busy||!human())return;
   $("end").hidden=false;say("Jump again, or press End turn.");draw()}
 async function playAI(p,g){
   if(paused){busy=false;return say("Paused.")}
-  try{const list=moves(b,p);let m;
-    if(type(p)==="mine")m=list[await custom($("c"+p).value,b.slice(),p,list)];else m=ai(b,p,type(p)==="easy"?1:4);
+  try{const m=ai(b,p,type(p)==="easy"?1:4);
     if(g!==game)return;
     if(!m)throw Error("returned an invalid move number");
     let captured=false;
     for(let k=1;k<m.path.length;k++){const res=await step(m.path[k-1],m.path[k],p);if(!res)return;captured=captured||res.captured}
     last=[m.path[0],m.path[m.path.length-1]];busy=false;done(captured)
-  }catch(x){if(g!==game)return;busy=false;finish("AI code error",name(p)+": "+x.message+". Fix the code, then restart.",0)}}
+  }catch(x){if(g!==game)return;busy=false;finish("AI error",name(p)+": "+x.message+". Try restarting the game.",0)}}
 function next(){start=snapshot();draw();const p=turn,g=game;
   if(human())return say(name(p)+": your turn");
   if(paused)return say("Paused.");
@@ -113,21 +112,8 @@ function undo(){
 function setPaused(v){paused=v;$("pause").textContent=v?"Resume":"Pause"}
 
 /* ---------- controls ---------- */
-const SAMPLE=`// board: 37 points (0 empty, 1 or 2). me: your number.
-// moves: [{path:[from,...,to], cap:[captured]}]
-// points: [[x,y], ...] for each point.
-// Return the index of the move you choose.
-function move(board, me, moves, points) {
-  let best = 0;
-  moves.forEach((m, i) => { if (m.cap.length > moves[best].cap.length) best = i; });
-  return best;
-}`;
-const PROMPT=`Write a JavaScript function for Sholo Guti (16 beads): function move(board, me, moves, points). board is an array of 37 points (0 empty, 1 or 2 beads). points[i] is [x,y]: x 0-4, y -2 to 6, player 1 starts at low y. me is your number. moves is the list of legal moves, each {path:[from,...,to], cap:[captured points]}. Return the index of the best move within 1 second. Plain code only, helper functions allowed. Avoid leaving beads where they can be captured.`;
 for(const p of[1,2]){
-  for(const[v,n]of[["human","Human"],["easy","Easy AI"],["hard","Smart AI"],["mine","My AI"]])$("s"+p).add(new Option(n,v));
-  let saved=null;try{saved=localStorage.getItem("g"+p)}catch(e){}
-  $("c"+p).value=saved||SAMPLE;
-  $("c"+p).oninput=()=>{try{localStorage.setItem("g"+p,$("c"+p).value)}catch(e){}};
+  for(const[v,n]of[["human","Human"],["easy","Easy AI"],["hard","Smart AI"]])$("s"+p).add(new Option(n,v));
   $("s"+p).onchange=()=>reset();
   $("av"+p).src=ART.piece[p]}
 $("s2").value="hard";
@@ -140,5 +126,4 @@ $("rulesClose").onclick=()=>$("rules").close();
 $("again").onclick=()=>{$("win").close();reset()};
 $("winClose").onclick=()=>$("win").close();
 $("pause").onclick=()=>{setPaused(!paused);if(over||human())return;if(paused)say("Paused.");else if(!busy)next()};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$("copy").textContent="Copied"}catch(e){const t=$("prompt");t.hidden=false;t.value=PROMPT;t.select()}};
 reset();

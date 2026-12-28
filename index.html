@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src blob:; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'none'; connect-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ষোলো গুটি River Arena</title>
 <link rel="stylesheet" href="css/style.css">
@@ -21,13 +21,6 @@
 <div class="glass bar">
   <button id="undo">↶ Undo</button><button id="new">⟳ Restart</button><button id="sound">🔊 Sound</button><button id="help">? How to play</button><button id="pause">Pause</button><button id="end" hidden>End turn ✓</button>
 </div>
-<details class="glass"><summary>Set your own AI</summary>
-  <p>Choose "My AI" for a player, then paste code below. The prompt gets code from any AI chatbot.</p>
-  <button id="copy">Copy prompt for another AI</button>
-  <textarea id="prompt" readonly hidden></textarea>
-  <p>My AI for Player 1</p><textarea id="c1" spellcheck="false"></textarea>
-  <p>My AI for Player 2</p><textarea id="c2" spellcheck="false"></textarea>
-</details>
 </main>
 <dialog class="glass" id="rules">
   <h2>How to play</h2>
