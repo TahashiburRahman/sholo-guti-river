@@ -6,6 +6,19 @@ const XY=i=>[P[i][0]*60,P[i][1]*60];
 function make(tag,attrs,parent=svg){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e}
 const img=(href,size,parent)=>make("image",{href,x:-size/2,y:-size/2,width:size,height:size},parent);
 
+/* ---------- pond life outside the board ---------- */
+function scenery(src,cls,side,top,size){
+  const el=document.createElement("img");el.src=src;el.alt="";el.className="pond-sprite "+cls;
+  el.style.left=side==="left"?"calc(50% - "+(size+247)+"px)":"calc(50% + 247px)";
+  el.style.top=top;el.style.width=size+"px";$("pond-life").append(el)
+}
+scenery(ART.rock,"pond-rock","left","30vh",58);
+scenery(ART.fish,"pond-fish","left","45vh",90);
+scenery(ART.frog,"pond-frog","left","63vh",74);
+scenery(ART.frog,"pond-frog frog-second","right","34vh",74);
+scenery(ART.fish,"pond-fish fish-reverse","right","56vh",90);
+scenery(ART.rock,"pond-rock","right","74vh",58);
+
 /* ---------- static board: water currents and lily pads ---------- */
 const paths=make("g",{class:"art"});
 E.forEach((set,i)=>set.forEach(j=>{if(j<=i)return;const[x1,y1]=XY(i),[x2,y2]=XY(j),a={x1,y1,x2,y2,"stroke-linecap":"round"};
@@ -121,6 +134,7 @@ $("new").onclick=reset;
 $("undo").onclick=undo;
 $("end").onclick=()=>{if(chain&&!busy)done(true)};
 $("sound").onclick=()=>$("sound").textContent=SOUND.toggle()?"🔊 Sound":"🔇 Muted";
+$("music").onclick=()=>{const on=SOUND.toggleMusic();$("music").textContent=on?"♫ Music on":"♫ Music";$("music").setAttribute("aria-pressed",on)};
 $("help").onclick=()=>$("rules").showModal();
 $("rulesClose").onclick=()=>$("rules").close();
 $("again").onclick=()=>{$("win").close();reset()};

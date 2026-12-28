@@ -12,8 +12,10 @@ package manager.
 - `css/style.css`: layout, colors, and responsive styling.
 - `js/rules.js`: board graph and legal move/capture rules.
 - `js/ai.js`: built-in AI.
-- `js/art.js`, `js/water.js`, `js/sound.js`: visuals and audio.
-- `js/game.js`: rendering, interaction, turns, and game state.
+- `js/art.js`: procedural textures for the board and pond wildlife.
+- `js/water.js`: animated river shader.
+- `js/sound.js`: sound effects and optional ambient music.
+- `js/game.js`: rendering, side scenery, interaction, turns, and game state.
 
 ## Working conventions
 
