@@ -14,4 +14,4 @@ js/sound.js    sounds
 js/game.js     board, animation, and controls
 css/style.css  layout and glass panels
 
-GitHub Pages deploys the repository root on pushes to the main branch.
+GitHub Pages publishes the repository root from the main branch.

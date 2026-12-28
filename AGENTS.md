@@ -31,5 +31,4 @@ interactions and the browser console when relevant.
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the
-repository root to GitHub Pages when changes are pushed to `main`.
+GitHub Pages publishes the repository root from the `main` branch.
