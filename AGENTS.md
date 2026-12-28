@@ -25,9 +25,9 @@ package manager.
 
 ## Validation
 
-There is no automated test or build setup. For changes, inspect the affected
-code and run the game by opening `index.html` in a browser. Verify gameplay
-interactions and the browser console when relevant.
+Run the board-rule regression tests with `node --test tests/rules.test.mjs`.
+There is no build step. For UI or game-flow changes, open `index.html` in a
+browser and verify gameplay interactions and the browser console.
 
 ## Deployment
 

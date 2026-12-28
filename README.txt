@@ -15,3 +15,6 @@ js/game.js     board, animation, and controls
 css/style.css  layout and glass panels
 
 GitHub Pages publishes the repository root from the main branch.
+
+Run the board-rule regression tests with `node --test tests/rules.test.mjs`.
+See SECURITY.md for the security model and vulnerability reporting.
