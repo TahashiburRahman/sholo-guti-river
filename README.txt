@@ -1,0 +1,17 @@
+Sholo Guti River Arena
+
+Play online: https://tahashiburrahman.github.io/sholo-guti-river/
+
+To play locally, open index.html in a current version of Chrome, Edge, or
+Firefox.
+
+Project files:
+js/rules.js    board and move rules
+js/ai.js       built-in AI and your AI runner
+js/art.js      lily pad and flower textures
+js/water.js    river shader
+js/sound.js    sounds
+js/game.js     board, animation, and controls
+css/style.css  layout and glass panels
+
+GitHub Pages deploys the repository root on pushes to the main branch.
