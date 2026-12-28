@@ -13,15 +13,17 @@
 <div id="pond-life" aria-hidden="true"></div>
 <main>
 <h1>ষোলো গুটি · River Arena</h1>
+<aside class="game-panel" aria-label="Game controls">
 <div class="hud">
   <section class="glass card" id="card1" style="--c:var(--p1)"><img id="av1" alt=""><span>Player 1 <small>Lotus</small></span><b id="n1">16/16</b><select id="s1" aria-label="Player 1 type"></select></section>
   <section class="glass card" id="card2" style="--c:var(--p2)"><img id="av2" alt=""><span>Player 2 <small>Lily</small></span><b id="n2">16/16</b><select id="s2" aria-label="Player 2 type"></select></section>
 </div>
 <div id="status" aria-live="polite"></div>
-<svg id="board" viewBox="-34 -154 308 548" role="group" aria-label="Sholo Guti board"></svg>
 <div class="glass bar">
   <button id="undo">↶ Undo</button><button id="new">⟳ Restart</button><button id="sound">🔊 Sound</button><button id="music" aria-pressed="false">♫ Music</button><button id="help">? How to play</button><button id="pause">Pause</button><button id="end" hidden>End turn ✓</button>
 </div>
+</aside>
+<svg id="board" viewBox="-34 -154 308 548" role="group" aria-label="Sholo Guti board"></svg>
 </main>
 <dialog class="glass" id="rules">
   <h2>How to play</h2>
